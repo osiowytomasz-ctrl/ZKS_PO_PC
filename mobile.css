@@ -1,0 +1,82 @@
+/* Wersja na iPhone'a: powłoka mobilna (nagłówek, treść, dolny pasek Skaner | Chat) i dopasowanie okna statusu / komunikatora do pełnego ekranu. */
+html, body { height: 100%; margin: 0; background: #333; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+body { font-size: 15px; }
+#app { height: 100%; display: flex; flex-direction: column; }
+.m-head { flex: none; display: flex; align-items: center; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; background: #333; color: #fff; }
+.m-head img { height: 34px; background: #fff; padding: 2px; box-sizing: border-box; }
+.m-head .m-title { flex: 1; min-width: 0; line-height: 1.15; }
+.m-head .m-title b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-head .m-title span { font-size: 11px; opacity: .8; }
+.m-head button { background: #555; color: #fff; border: 1px solid #777; border-radius: 0; padding: 6px 10px; font-size: 15px; }
+.m-main { flex: 1; min-height: 0; overflow: auto; background: #808080; -webkit-overflow-scrolling: touch; }
+.m-nav { flex: none; display: flex; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: #333; }
+.m-nav button { flex: 1; font-size: 17px; font-weight: 600; padding: 10px 0; border: 2px solid #000; border-radius: 0; background: #ffd1dc; color: #000; position: relative; }
+.m-nav button + button { background: #b9ecd9; }
+.m-nav button.on { box-shadow: 0 0 8px 2px #00c853; border-color: #00b050; }
+.m-nav .m-badge { position: absolute; top: 2px; right: 8px; background: #c62828; color: #fff; font-size: 12px; padding: 0 6px; }
+.m-login { max-width: 420px; margin: 24px auto; padding: 14px; background: #eee; border: 1px solid #ccc; }
+.m-login input { width: 100%; font-size: 17px; padding: 10px; box-sizing: border-box; }
+.m-login .btn { width: 100%; padding: 12px; font-size: 16px; margin-top: 10px; }
+/* ekran skanera: pola i przyciski wygodne dla palca (iOS powiększa strony przy polach < 16 px) */
+.m-main input, .m-main select, .m-main textarea { font-size: 16px !important; }
+.m-main .btn { padding: 9px 12px; }
+.m-main .panel { margin: 8px !important; max-width: none !important; }
+/* status i komunikator (presence.js): pełny ekran nad dolnym paskiem, przycisk-pigułka ukryty (zastępuje go „Chat” w dolnym pasku) */
+.presence { position: fixed; left: 0; right: 0; top: calc(46px + env(safe-area-inset-top)); bottom: calc(62px + env(safe-area-inset-bottom)); z-index: 60; align-items: stretch; pointer-events: none; font-size: 14px; }
+.presence .presence-pill { display: none; }
+.presence .presence-panel { width: auto; max-height: none; flex: 1; min-height: 0; pointer-events: auto; border-width: 0; box-shadow: none; padding: 8px; }
+.presence-panel input[type=text], .presence-panel textarea { font-size: 16px; }
+.presence-tabs button, .presence-chip { padding: 8px 10px; }
+.presence-close { display: none; }   /* zamknięcie = przejście na kartę Skaner w dolnym pasku */
+/* Tablica (Workflow) i dzwonek powiadomień */
+#m-bell .bell { background: #555; color: #fff; border: 1px solid #777; border-radius: 0; padding: 6px 12px; font-size: 16px; }
+.bell-menu { left: 8px !important; right: 8px !important; width: auto !important; top: calc(52px + env(safe-area-inset-top)) !important; max-height: calc(100dvh - 140px) !important; }
+.bell-list { max-height: none !important; }
+.m-tab-wf .table-wrap { max-height: calc(100dvh - 250px) !important; }
+.m-nav { gap: 4px; padding-left: 4px; padding-right: 4px; }
+.m-nav button { font-size: 13px; padding: 10px 0; min-width: 0; }
+.m-nav button.m-grafik { background: #ffe0b2; }
+.m-nav button.m-plan { background: #fff4b0; }
+.m-nav button.m-wf { background: #e8d5b5; }
+/* Grafik i Plan: widok PC na pełnym ekranie, tabela przewija się w obie strony */
+.m-tab-mod { display: flex; flex-direction: column; overflow: hidden; }
+.m-tab-mod .m-mod-host { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px; background: #808080; }
+.m-tab-mod .row.panel { flex-wrap: wrap; gap: 4px; }
+
+.m-tab-mod .m-mod-host > .row.panel { display: none; }
+.m-tab-mod .m-mod-host.m-tools-open > .row.panel { display: flex; max-height: 45vh; overflow: auto; }
+.m-tab-mod .m-tools-btn { align-self: flex-start; margin-bottom: 4px; }
+
+.presence .presence-panel { position: static; }   /* na iPhonie panel statusu jest pełnym ekranem, nie rozwijanym menu */
+.m-nav button.m-harm { background: #d4efb9; }
+.m-nav button.m-rap { background: #ffd0a6; }
+
+/* Raporty na telefonie: paski przycisków (zakładki, cofnij/ponów, dzień, widok…) chowają się pod „Narzędzia” – karta dostaje cały ekran */
+.m-tab-mod .m-mod-host .m-tools { display: none !important; }
+.m-tab-mod .m-mod-host.m-tools-open .panel.m-tools { display: block !important; margin: 0 0 4px !important; padding: 4px 6px; }
+.m-tab-mod .m-mod-host.m-tools-open .row.m-tools { display: flex !important; }
+.m-tab-mod .m-mod-host.m-tools-open .rap-ctl { gap: 4px !important; margin-bottom: 4px !important; }
+.m-tab-mod .rap-hint { display: none; }
+.m-tab-mod .m-mod-host .btn.small, .m-tab-mod .m-tools-btn { padding: 3px 8px; font-size: 13px; min-height: 0; }
+.m-tab-mod .m-mod-host input[type=date], .m-tab-mod .m-mod-host select { padding: 2px 4px; }
+.m-tab-mod .m-mod-host .panel.rap-card { margin: 0 0 6px !important; padding: 4px 6px; }
+.m-tab-mod .m-mod-host .rap-card > .row { flex-wrap: wrap; gap: 4px !important; }
+.m-tab-mod .m-mod-host .rap-tab { padding: 3px 8px !important; }
+
+/* telefon w poziomie: niski nagłówek i dolny pasek, żeby tabela miała jak najwięcej miejsca */
+@media (orientation: landscape) and (max-height: 520px) {
+  .m-head { padding: calc(2px + env(safe-area-inset-top)) 8px 2px; gap: 6px; }
+  .m-head img { height: 24px; }
+  .m-head .m-title span { display: none; }
+  .m-head button, #m-bell .bell { padding: 2px 8px; font-size: 13px; }
+  .m-nav { padding-top: 2px; padding-bottom: calc(2px + env(safe-area-inset-bottom)); }
+  .m-nav button { padding: 4px 0; font-size: 12px; border-width: 1px; }
+  .m-tab-mod .m-mod-host { padding: 2px 4px; }
+  .m-tab-mod .m-tools-btn { margin-bottom: 2px; padding: 1px 8px; font-size: 12px; }
+  .m-tab-mod .m-mod-host.m-tools-open .m-tools { max-height: 40vh; overflow: auto; }
+  .presence { top: calc(30px + env(safe-area-inset-top)); bottom: calc(34px + env(safe-area-inset-bottom)); }
+}
+
+/* świąteczne efekty (vendor/swieta.js): przycisk ❄ nad dolnym paskiem, nie na nim */
+.swieta-ui { bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
+@media (orientation: landscape) and (max-height: 520px) { .swieta-ui { bottom: calc(38px + env(safe-area-inset-bottom)) !important; } }
